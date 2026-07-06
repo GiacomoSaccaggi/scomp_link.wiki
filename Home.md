@@ -1,61 +1,31 @@
 # scomp-link Wiki
 
-**The Astromech Arm for Your Python Projects** — an end-to-end ML toolkit that automates the complete machine learning workflow.
+Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 25 CLI commands, 39 chart types, and native AI agent integration.
 
-## Table of Contents
+## Navigation
 
-- [[Installation]]
-- [[Quick Start]]
+- [[Getting Started]]
 - [[CLI Reference]]
 - [[Python API]]
-- [[Feature Engineering]]
-- [[Model Selection]]
-- [[Explainability]]
-- [[Drift Detection]]
-- [[Fairness Metrics]]
-- [[Time Series Forecasting]]
-- [[Pipeline Persistence]]
-- [[Data Quality]]
-- [[Configuration & Logging]]
-- [[Architecture]]
-- [[FAQ]]
+- [[Visualization Guide]]
+- [[Agent Integration]]
+- [[Examples]]
+- [[FAQ & Troubleshooting]]
 
----
+## Quick Install
 
-## What is scomp-link?
-
-scomp-link is a Python package (3.10+) that handles the full ML lifecycle:
-
-```
-Data Profiling → Feature Engineering → Model Selection → Training → Validation → Explainability → Deployment → Monitoring
+```bash
+pip install scomp-link
 ```
 
-It provides:
-- **13 CLI commands** for zero-code workflows
-- **Python API** for programmatic use
-- **`.scomp` format** for portable pipeline artifacts
-- **Interactive HTML reports** at every stage
+## What's New (v1.2.0)
 
-## Why scomp-link?
-
-| Problem | scomp-link Solution |
-|---------|-------------------|
-| Spending hours on boilerplate preprocessing | `FeatureEngineer` handles it in one line |
-| Not knowing which model to pick | Decision-tree-based auto-selection |
-| Black-box predictions | SHAP + LIME built in |
-| No idea if production data has shifted | `DriftDetector` with PSI + KS test |
-| Model bias against protected groups | `FairnessMetrics` with 4/5 rule |
-| Scattered model files and configs | `.scomp` bundles everything |
-| Need results without writing Python | 13 CLI commands |
-
-## Supported Tasks
-
-| Task | Methods |
-|------|---------|
-| Regression | Linear, Ridge, Lasso, ElasticNet, SVR, GBM, SGD, Random Forest |
-| Classification | Logistic, SVC, KNN, Naive Bayes, Decision Tree, GBM, Random Forest |
-| Clustering | KMeans, Hierarchical, Mean-Shift |
-| Time Series | ARIMA, SARIMA, Exponential Smoothing |
-| Anomaly Detection | Isolation Forest, LOF, TabNet, Transformer Autoencoder |
-| Text | BERT Contrastive, Sentence-Transformers, TF-IDF |
-| Images | CNN (ResNet/Inception), Feature Clustering |
+- **25 CLI commands** (was 13): added `text`, `cluster`, `tune`, `validate`, `monitor`, `serve`, `export`, `pipeline`, `describe`, `list-models`, `check-deps`, `mcp`
+- **MCP Server** for AI agent integration (Claude, Kiro, Cursor, VS Code)
+- **Agent Skill** (SKILL.md) for zero-dependency agent usage
+- **`--format` flag** on run/validate/tune for json/csv/table output
+- **`--plot` flag** on forecast/drift/anomaly/cluster/compare
+- **YAML pipeline** — run entire workflows from config
+- **REST API** — `scomp-link serve` deploys a model instantly
+- **Model export** — pickle, joblib, ONNX
+- **81% test coverage** with 279 tests + 34 examples
