@@ -1,10 +1,51 @@
 # Agent Integration
 
-scomp-link integrates with AI agents in two complementary ways.
+scomp-link integrates with AI agents in three ways: **Remote MCP** (zero install), **Local MCP** (structured tools), and **Agent Skill** (documentation-based).
 
-## 1. MCP Server (Structured Tool Calls)
+---
 
-The MCP server exposes **15 tools**, **3 resources**, and **4 prompts** via the Model Context Protocol — the standard for connecting AI agents to external tools.
+## 1. Remote MCP Server (zero install)
+
+Connect to the hosted MCP server — no local installation required.
+
+**🔗 Live endpoint:** `https://Euribor512-scomp-link.hf.space/sse`
+
+**🌐 Space:** [huggingface.co/spaces/Euribor512/scomp-link](https://huggingface.co/spaces/Euribor512/scomp-link)
+
+**📦 Smithery:** [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link)
+
+### Claude Desktop / Kiro / Cursor
+
+```json
+{
+  "mcpServers": {
+    "scomp-link": {
+      "url": "https://Euribor512-scomp-link.hf.space/sse"
+    }
+  }
+}
+```
+
+### VS Code Copilot
+
+Add to `.vscode/mcp.json`:
+```json
+{
+  "servers": {
+    "scomp-link": {
+      "url": "https://Euribor512-scomp-link.hf.space/sse"
+    }
+  }
+}
+```
+
+> **Note:** Free tier, shared resources. For heavy workloads use the local MCP server.
+
+---
+
+## 2. Local MCP Server (Structured Tool Calls)
+
+The MCP server exposes **15 tools**, **3 resources**, and **4 prompts** via the Model Context Protocol.
 
 ### Install & Start
 
@@ -13,21 +54,65 @@ pip install scomp-link[mcp]
 scomp-link mcp
 ```
 
-### Configure Your Agent
+### Claude Desktop
 
-**Claude Desktop** — `~/Library/Application Support/Claude/claude_desktop_config.json`:
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
-{"mcpServers": {"scomp-link": {"command": "scomp-link", "args": ["mcp"]}}}
+{
+  "mcpServers": {
+    "scomp-link": {
+      "command": "scomp-link",
+      "args": ["mcp"]
+    }
+  }
+}
 ```
 
-**Kiro** — `.kiro/mcp.json`:
+### Kiro
+
+Add to `.kiro/mcp.json`:
 ```json
-{"mcpServers": {"scomp-link": {"command": "scomp-link", "args": ["mcp"]}}}
+{
+  "mcpServers": {
+    "scomp-link": {
+      "command": "scomp-link",
+      "args": ["mcp"],
+      "env": {}
+    }
+  }
+}
 ```
 
-**Cursor** — Settings → MCP Servers:
+### Cursor
+
+Add to Cursor Settings → MCP Servers:
 ```json
-{"scomp-link": {"command": "scomp-link", "args": ["mcp"]}}
+{
+  "scomp-link": {
+    "command": "scomp-link",
+    "args": ["mcp"]
+  }
+}
+```
+
+### VS Code Copilot
+
+Add to `.vscode/mcp.json`:
+```json
+{
+  "servers": {
+    "scomp-link": {
+      "command": "scomp-link",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+### Docker
+
+```bash
+docker run -i jack15121/scomp-link mcp
 ```
 
 ### Available Tools
@@ -48,6 +133,15 @@ scomp-link mcp
 | `create_visualization` | Any of 39 chart types |
 | `compare_models` | Side-by-side artifact comparison |
 | `export_model` | pickle / joblib / ONNX |
+| `tune_model` | Hyperparameter optimization |
+
+### Available Resources
+
+| URI | Description |
+|-----|-------------|
+| `scomp://artifact/{path}` | Inspect a .scomp artifact (model type, metrics, schema) |
+| `scomp://data/{path}` | Get schema + sample rows from a dataset |
+| `scomp://models` | List all available model types |
 
 ### Available Prompts
 
@@ -60,7 +154,7 @@ scomp-link mcp
 
 ---
 
-## 2. Agent Skill (SKILL.md)
+## 3. Agent Skill (SKILL.md)
 
 A documentation-based approach — the agent reads the SKILL.md and uses the CLI/API directly. Zero dependencies, works immediately.
 
@@ -71,10 +165,13 @@ A documentation-based approach — the agent reads the SKILL.md and uses the CLI
 cp -r skills/scomp-link ~/.kiro/skills/
 
 # Claude Code
-cp -r skills/scomp-link .claude/skills/
+mkdir -p .claude/skills && cp -r skills/scomp-link .claude/skills/
 
 # Cursor
-cp -r skills/scomp-link .cursor/skills/
+mkdir -p .cursor/skills && cp -r skills/scomp-link .cursor/skills/
+
+# VS Code Copilot
+mkdir -p .github/copilot/skills && cp -r skills/scomp-link .github/copilot/skills/
 ```
 
 ### What's Included
@@ -92,15 +189,25 @@ skills/scomp-link/
     └── mcp-config.json         # MCP config snippet
 ```
 
+### HuggingFace Skill
+
+Also available as a HuggingFace dataset for direct download:
+
+```bash
+# Download the skill
+huggingface-cli download Euribor512/scomp-link-skill --repo-type dataset --local-dir ./skills/scomp-link
+```
+
 ---
 
 ## Which to Use?
 
-| | SKILL.md | MCP Server |
-|-|----------|------------|
-| Setup | Copy folder | pip install + config |
-| Dependencies | None | `mcp` package |
-| How it works | Agent reads docs, calls CLI | Agent calls typed functions |
-| Best for | Quick start, flexibility | Production, determinism |
+| | Remote MCP | Local MCP | Skill (SKILL.md) |
+|-|------------|-----------|-------------------|
+| Install needed | ❌ None | `pip install scomp-link[mcp]` | Copy folder |
+| Dependencies | Internet | `mcp` package | None |
+| How it works | Agent calls remote API | Agent calls local functions | Agent reads docs, calls CLI |
+| Latency | Higher (network) | Low | Low (CLI subprocess) |
+| Best for | Quick start, demos | Production, reliability | Flexibility, any agent |
 
-**Recommendation**: Use both. SKILL.md for context/documentation, MCP for reliable execution.
+**Recommendation**: Start with Remote MCP for zero-effort setup. Switch to Local MCP for production. Add SKILL.md for extra context and documentation.
