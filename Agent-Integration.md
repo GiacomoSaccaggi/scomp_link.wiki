@@ -202,12 +202,48 @@ huggingface-cli download Euribor512/scomp-link-skill --repo-type dataset --local
 
 ## Which to Use?
 
-| | Remote MCP | Local MCP | Skill (SKILL.md) |
-|-|------------|-----------|-------------------|
-| Install needed | ❌ None | `pip install scomp-link[mcp]` | Copy folder |
-| Dependencies | Internet | `mcp` package | None |
-| How it works | Agent calls remote API | Agent calls local functions | Agent reads docs, calls CLI |
-| Latency | Higher (network) | Low | Low (CLI subprocess) |
-| Best for | Quick start, demos | Production, reliability | Flexibility, any agent |
+| | Remote MCP | Local MCP | Cursor Plugin | Skill (SKILL.md) |
+|-|------------|-----------|---------------|-------------------|
+| Install needed | ❌ None | `pip install scomp-link[mcp]` | One-click | Copy folder |
+| Dependencies | Internet | `mcp` package | Cursor | None |
+| How it works | Agent calls remote API | Agent calls local functions | Bundled MCP + skill | Agent reads docs, calls CLI |
+| Best for | Quick start, demos | Production, reliability | Cursor users | Flexibility, any agent |
 
-**Recommendation**: Start with Remote MCP for zero-effort setup. Switch to Local MCP for production. Add SKILL.md for extra context and documentation.
+**Recommendation**: Use the Cursor Plugin if you use Cursor. Otherwise, start with Remote MCP for zero-effort setup. Switch to Local MCP for production. Add SKILL.md for extra context.
+
+---
+
+## 4. Server Discovery
+
+scomp-link supports the `.well-known/mcp/server-card.json` standard (SEP-1649) for automatic discovery:
+
+```
+GET https://Euribor512-scomp-link.hf.space/.well-known/mcp/server-card.json
+```
+
+AI clients can probe this endpoint to auto-detect all 15 tools, transport type, and connection URL without manual configuration.
+
+---
+
+## 5. Cursor Marketplace Plugin
+
+Install scomp-link in one click from the Cursor Marketplace:
+
+👉 [cursor.com/marketplace/scomp-link](https://cursor.com/marketplace/scomp-link)
+
+This bundles:
+- MCP server (15 tools)
+- Agent skill (SKILL.md with CLI reference + visualization guide)
+
+---
+
+## Available On
+
+| Platform | Link |
+|----------|------|
+| 📦 PyPI | [pypi.org/project/scomp-link](https://pypi.org/project/scomp-link/) |
+| 🐙 GitHub | [github.com/GiacomoSaccaggi/scomp_link](https://github.com/GiacomoSaccaggi/scomp_link) |
+| 🐳 Docker Hub | [hub.docker.com/r/jack15121/scomp-link](https://hub.docker.com/r/jack15121/scomp-link) |
+| 🤗 HF Space | [huggingface.co/spaces/Euribor512/scomp-link](https://huggingface.co/spaces/Euribor512/scomp-link) |
+| 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
+| 🖱️ Cursor | [cursor.com/marketplace/scomp-link](https://cursor.com/marketplace/scomp-link) |
