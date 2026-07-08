@@ -37,7 +37,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
-## What's New (v1.2.7)
+## What's New (v1.2.10)
 
 - **🤗 Hugging Face Space** — Remote MCP server (zero install)
 - **🔧 Smithery** — Listed on the MCP registry
