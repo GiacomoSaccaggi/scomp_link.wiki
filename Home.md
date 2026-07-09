@@ -37,7 +37,18 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
-## What's New (v1.2.10)
+## What's New (v1.2.15)
+
+- **Contrastive Embedding System**: `EmbeddingSelector` auto-selects the best pretrained backbone; `fit_head()` adds weak learner classifiers on frozen embeddings
+- **Performance**: `FeatureEngineer` migrated to Polars (3-10x faster); `DriftDetector` and `DataQualityReport` parallelized with ThreadPoolExecutor
+- **CLI**: New `embed` command for extracting embeddings; `text` command gains `--head`, `--backbone`, `--select-backbone`
+- **MCP**: 16 tools (added `embed_text`, `select_backbone`)
+- **InfoNCELoss**: Temperature-scaled NT-Xent loss for multi-class contrastive learning
+- **HTML Reports**: Contrastive classifier generates validation report with confusion matrix, per-class F1, t-SNE visualization
+- **Coverage**: 81% (tests + examples), 349+ tests, 36 examples all passing
+- **Smithery**: Published as MCPB bundle + remote URL
+
+## What's New (v1.2.12)
 
 - **🤗 Hugging Face Space** — Remote MCP server (zero install)
 - **🔧 Smithery** — Listed on the MCP registry
