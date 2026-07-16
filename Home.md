@@ -1,6 +1,6 @@
 # scomp-link Wiki
 
-Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 25 CLI commands, 39 chart types, and native AI agent integration.
+Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 39 chart types, and native AI agent integration.
 
 ## Navigation
 
@@ -10,6 +10,7 @@ Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 25 CLI com
 - [[Python API]]
 - [[Visualization Guide]]
 - [[Agent Integration]]
+- [[Configuration & Logging]]
 - [[Examples]]
 - [[FAQ & Troubleshooting]]
 
@@ -36,6 +37,15 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🤗 HF Space | [huggingface.co/spaces/Euribor512/scomp-link](https://huggingface.co/spaces/Euribor512/scomp-link) |
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
+
+## What's New (v1.3.0)
+
+- **Report Builder MCP tools**: 6 new stateful tools (`report_create`, `report_add_section`, `report_add_text`, `report_add_table`, `report_add_chart`, `report_save`) for building custom branded HTML reports step-by-step
+- **Configuration system**: `scomp-link init-config` creates persistent branding defaults (`~/.scomp-link/config.yaml` global, `.scomp-link.yaml` local). Agents automatically use corporate colors, logo, and footer.
+- **Footer parametrization**: `footer_html` parameter in `ScompLinkHTMLReport` for fully custom report footers
+- **`report_add_chart`**: Supports all 39 chart types across 3 engines (plotly, rawgraphs, highcharts) with comprehensive agent-friendly documentation
+- **Quick Setup Prompt**: Copy-paste prompt in README for instant agent configuration
+- **Stats**: 22 MCP tools, 26 CLI commands, 450 tests, 74% coverage
 
 ## What's New (v1.2.15)
 

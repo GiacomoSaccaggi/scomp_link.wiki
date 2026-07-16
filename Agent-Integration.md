@@ -45,7 +45,7 @@ Add to `.vscode/mcp.json`:
 
 ## 2. Local MCP Server (Structured Tool Calls)
 
-The MCP server exposes **15 tools**, **3 resources**, and **4 prompts** via the Model Context Protocol.
+The MCP server exposes **22 tools**, **3 resources**, and **5 prompts** via the Model Context Protocol.
 
 ### Install & Start
 
@@ -129,11 +129,18 @@ docker run -i jack15121/scomp-link mcp
 | `forecast_series` | ARIMA / Exp. Smoothing |
 | `engineer_features` | Interactions, log, target encoding |
 | `cluster_data` | KMeans / MeanShift |
-| `generate_report` | Interactive HTML report |
+| `generate_report` | Interactive HTML report (one-shot) |
 | `create_visualization` | Any of 39 chart types |
 | `compare_models` | Side-by-side artifact comparison |
 | `export_model` | pickle / joblib / ONNX |
-| `tune_model` | Hyperparameter optimization |
+| `embed_text` | Extract embeddings from contrastive model |
+| `select_backbone` | Find best pretrained backbone |
+| **`report_create`** | **Start a new report session (returns report_id)** |
+| **`report_add_section`** | **Add a collapsible section** |
+| **`report_add_text`** | **Add paragraph / title / subtitle / raw HTML** |
+| **`report_add_table`** | **Add interactive data table** |
+| **`report_add_chart`** | **Add chart (39 types, 3 engines: plotly/rawgraphs/highcharts)** |
+| **`report_save`** | **Save report to HTML, close session** |
 
 ### Available Resources
 
@@ -151,6 +158,28 @@ docker run -i jack15121/scomp-link mcp
 | `debug_model` | Model has poor performance |
 | `monitor_production` | Setting up production monitoring |
 | `create_dashboard` | Building an analytical HTML dashboard |
+| `build_custom_report` | Building a step-by-step branded report |
+
+### Report Builder Workflow
+
+The report builder tools enable AI agents to construct custom branded HTML reports step-by-step:
+
+```
+1. report_create("Q4 Report", main_color="#CC0000")  → returns report_id
+2. report_add_section(report_id, "Executive Summary")
+3. report_add_text(report_id, "Key findings...", style="paragraph")
+4. report_add_table(report_id, '[{"metric":"R2","value":0.95}]', "Metrics")
+5. report_add_chart(report_id, "plotly", "linechart", data, "Revenue Trend")
+6. report_add_chart(report_id, "rawgraphs", "treemap", data, "Market Share")
+7. report_save(report_id, "q4_report.html")
+```
+
+**Branding defaults** come from config files. Run `scomp-link init-config` to set up corporate colors, logo, and footer once — all reports use them automatically.
+
+**Chart engines:**
+- `plotly` — Interactive (hover, zoom). Types: histogram, barchart, linechart, area_chart
+- `rawgraphs` — Static SVG, publication-quality. 31 types: treemap, sankey, sunburst, chord, violin, radar, etc.
+- `highcharts` — Interactive time series. Types: streamgraphs, calendar_heatmap, calendar_gantt
 
 ---
 
@@ -180,7 +209,7 @@ mkdir -p .github/copilot/skills && cp -r skills/scomp-link .github/copilot/skill
 skills/scomp-link/
 ├── SKILL.md                    # Main instructions (decision tree, workflows, chart guide)
 ├── references/
-│   ├── cli-reference.md        # All 25 commands with full args
+│   ├── cli-reference.md        # All 26 commands with full args
 │   ├── visualization-guide.md  # 39 chart types with signatures
 │   ├── api-reference.md        # Python API reference
 │   └── workflow-patterns.md    # Common patterns + troubleshooting
@@ -221,7 +250,7 @@ scomp-link supports the `.well-known/mcp/server-card.json` standard (SEP-1649) f
 GET https://Euribor512-scomp-link.hf.space/.well-known/mcp/server-card.json
 ```
 
-AI clients can probe this endpoint to auto-detect all 15 tools, transport type, and connection URL without manual configuration.
+AI clients can probe this endpoint to auto-detect all 22 tools, transport type, and connection URL without manual configuration.
 
 ---
 
@@ -232,7 +261,7 @@ Install scomp-link in one click from the Cursor Marketplace:
 👉 [cursor.com/marketplace/scomp-link](https://cursor.com/marketplace/scomp-link)
 
 This bundles:
-- MCP server (15 tools)
+- MCP server (22 tools)
 - Agent skill (SKILL.md with CLI reference + visualization guide)
 
 ---

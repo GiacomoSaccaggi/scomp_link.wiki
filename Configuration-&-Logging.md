@@ -75,3 +75,49 @@ model_hint: numerical_prediction
 ensemble: null
 advanced_cv: false
 ```
+
+## Report Branding Config (from `scomp-link init-config`)
+
+Persistent defaults for HTML report generation. Used by MCP report builder tools and the Python API.
+
+```bash
+# Create global config
+scomp-link init-config
+
+# Create project-level config (overrides global)
+scomp-link init-config --local
+```
+
+**Precedence:** `.scomp-link.yaml` (local) > `~/.scomp-link/config.yaml` (global) > built-in defaults
+
+```yaml
+# ~/.scomp-link/config.yaml
+report:
+  font_family: "Baloo 2"
+  url_img_logo: ""
+  url_background_header: "https://giacomosaccaggi.github.io/deep-dives/sfondo.png"
+  description: "Automatic Report"
+  author: "scomp-link toolkit"
+  language: "en"
+  main_color: "#6E37FA"
+  light_color: "#9682FF"
+  dark_color: "#4614B4"
+  footer_html: null  # null = scomp-link default footer
+```
+
+**Corporate branding example (Pirelli):**
+
+```yaml
+report:
+  font_family: "Arial"
+  url_img_logo: "https://www.pirelli.com/corporate/media/logo.png"
+  url_background_header: "https://cdn.pirelli.com/assets/report-header.jpg"
+  description: "Pirelli Data Analytics Report"
+  author: "Pirelli Digital Team"
+  main_color: "#CC0000"
+  light_color: "#FF3333"
+  dark_color: "#990000"
+  footer_html: "<footer><strong>Pirelli S.p.A.</strong><br>Internal use only.<br>Copyright &copy; 2026 Pirelli. All rights reserved.</footer>"
+```
+
+Once set, all reports (via MCP `report_create` or Python API `ScompLinkHTMLReport`) automatically use these defaults without passing parameters.

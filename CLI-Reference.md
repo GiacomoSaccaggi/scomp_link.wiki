@@ -1,6 +1,6 @@
 # Command-Line Interface
 
-scomp-link provides a full-featured CLI with **25 commands** for zero-code ML workflows. After installation (`pip install scomp-link`), the `scomp-link` command is available globally.
+scomp-link provides a full-featured CLI with **26 commands** for zero-code ML workflows. After installation (`pip install scomp-link`), the `scomp-link` command is available globally.
 
 ```bash
 scomp-link --help
@@ -59,6 +59,7 @@ scomp-link --help
 | [`list-models`](#list-models) | Show available model types |
 | [`check-deps`](#check-deps) | Check installed dependencies |
 | [`mcp`](#mcp) | Start MCP server for AI agents |
+| [`init-config`](#init-config) | Create config file for report branding defaults |
 
 ---
 
@@ -327,4 +328,38 @@ Start the MCP (Model Context Protocol) server for AI agent integration.
 scomp-link mcp
 ```
 
-Compatible with Claude Desktop, Kiro, Cursor, VS Code Copilot. Exposes 15 tools, 3 resources, and 4 prompts. See [Agent Integration](agent-integration.md) for setup.
+Compatible with Claude Desktop, Kiro, Cursor, VS Code Copilot. Exposes 22 tools, 3 resources, and 5 prompts. See [Agent Integration](Agent-Integration) for setup.
+
+### `init-config`
+
+Create a scomp-link configuration file for report branding defaults.
+
+```bash
+# Create global config (~/.scomp-link/config.yaml)
+scomp-link init-config
+
+# Create project-level config (.scomp-link.yaml in current directory)
+scomp-link init-config --local
+
+# Overwrite existing config
+scomp-link init-config --force
+```
+
+**Config precedence:** `.scomp-link.yaml` (local) > `~/.scomp-link/config.yaml` (global) > built-in defaults
+
+The config file controls default report branding (colors, font, logo, footer) used by MCP report builder tools and the Python API.
+
+**Example config (Pirelli branding):**
+
+```yaml
+report:
+  font_family: "Arial"
+  url_img_logo: "https://www.pirelli.com/corporate/media/logo.png"
+  url_background_header: "https://cdn.pirelli.com/assets/report-header.jpg"
+  description: "Pirelli Data Analytics Report"
+  author: "Pirelli Digital Team"
+  main_color: "#CC0000"
+  light_color: "#FF3333"
+  dark_color: "#990000"
+  footer_html: "<footer><strong>Pirelli S.p.A.</strong><br>Internal use only. Confidential.<br>Copyright &copy; 2026 Pirelli. All rights reserved.</footer>"
+```
