@@ -38,16 +38,26 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
+## What's New (v2.1.0)
+
+- **Pipeline DSL (`>>` operator)**: Airflow-style declarative pipeline composition
+  ```python
+  # ML pipeline
+  (CleanStep(df) >> SelectStep("price") >> ModelStep("numerical_prediction") >> TrainStep("regression")).run()
+
+  # Report pipeline
+  (SectionStep("Results") >> TableStep(df, "Metrics") >> SaveStep("report.html")).run(report)
+  ```
+- **ML steps**: `CleanStep`, `SelectStep`, `ModelStep`, `TrainStep`
+- **Report steps**: `SectionStep`, `TitleStep`, `TextStep`, `GraphStep`, `TableStep`, `RawGraphStep`, `SaveStep`
+- **`LogStep`**: transparent step to inspect intermediate pipeline state
+- **Type safety**: mixing ML and Report steps raises `TypeError` at `>>` time (not runtime)
+- **`pipeline >> step`** syntax: existing `ScompLinkPipeline` instance carried through the chain
+- **Pyright 0 errors**: strict typing enforced across the entire codebase (344 errors resolved)
+- **21 new tests** in `tests/test_pipeline_dsl.py`
+
 ## What's New (v1.3.0)
 
-- **Report Builder MCP tools**: 6 new stateful tools (`report_create`, `report_add_section`, `report_add_text`, `report_add_table`, `report_add_chart`, `report_save`) for building custom branded HTML reports step-by-step
-- **Configuration system**: `scomp-link init-config` creates persistent branding defaults (`~/.scomp-link/config.yaml` global, `.scomp-link.yaml` local). Agents automatically use corporate colors, logo, and footer.
-- **Footer parametrization**: `footer_html` parameter in `ScompLinkHTMLReport` for fully custom report footers
-- **`report_add_chart`**: Supports all 39 chart types across 3 engines (plotly, rawgraphs, highcharts) with comprehensive agent-friendly documentation
-- **Quick Setup Prompt**: Copy-paste prompt in README for instant agent configuration
-- **Stats**: 22 MCP tools, 26 CLI commands, 450 tests, 74% coverage
-
-## What's New (v1.2.15)
 
 - **Contrastive Embedding System**: `EmbeddingSelector` auto-selects the best pretrained backbone; `fit_head()` adds weak learner classifiers on frozen embeddings
 - **Performance**: `FeatureEngineer` migrated to Polars (3-10x faster); `DriftDetector` and `DataQualityReport` parallelized with ThreadPoolExecutor
@@ -58,7 +68,8 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **Coverage**: 81% (tests + examples), 349+ tests, 36 examples all passing
 - **Smithery**: Published as MCPB bundle + remote URL
 
-## What's New (v1.2.12)
+## What's New (v1.2.15)
+
 
 - **🤗 Hugging Face Space** — Remote MCP server (zero install)
 - **🔧 Smithery** — Listed on the MCP registry

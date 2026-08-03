@@ -250,3 +250,85 @@ exp = lime_exp.explain_instance(X_test.iloc[0], num_features=5)
 exp.as_list()   # [(feature_rule, weight), ...]
 fig = lime_exp.plot_explanation(exp)
 ```
+
+
+## Pipeline DSL (`>>` operator)
+
+Compose ML pipelines and HTML reports with Airflow-style `>>` syntax. All steps are lazy — `>>` builds the chain, `.run()` executes it.
+
+### ML Pipeline
+
+```python
+from scomp_link import CleanStep, SelectStep, ModelStep, TrainStep
+
+results = (
+    CleanStep(df)
+    >> SelectStep("price", features=["sqm", "rooms", "floor"])
+    >> ModelStep("numerical_prediction", metadata={"only_numerical_exogenous": True})
+    >> TrainStep("regression", test_size=0.2, use_ensemble=False)
+).run()
+# returns: {"status": "success", "model_type": ..., "metrics": {...}}
+```
+
+Use an existing `ScompLinkPipeline` instance:
+```python
+pipeline = ScompLinkPipeline("My Project")
+pipeline.import_and_clean_data(df)
+
+results = (
+    pipeline
+    >> SelectStep("price")
+    >> ModelStep("numerical_prediction")
+    >> TrainStep("regression")
+).run()
+```
+
+### Report Pipeline
+
+```python
+from scomp_link import SectionStep, TitleStep, TextStep, TableStep, GraphStep, SaveStep
+from scomp_link.utils.report_html import ScompLinkHTMLReport
+
+report = ScompLinkHTMLReport("Q4 Report")
+
+(
+    SectionStep("Results")
+    >> TitleStep("Model Performance")
+    >> TextStep("Trained on 10,000 samples.")
+    >> TableStep(metrics_df, "Key Metrics")
+    >> GraphStep(fig, "RMSE over folds")
+    >> SaveStep("q4_report.html")
+).run(report)
+```
+
+### LogStep (inspection)
+
+```python
+from scomp_link import LogStep
+
+# Insert anywhere in a chain — logs state without modifying it
+(
+    CleanStep(df)
+    >> LogStep("after clean")       # logs df shape + model_type
+    >> SelectStep("y")
+    >> LogStep("after select")
+    >> TrainStep("regression")
+).run()
+```
+
+### Step Reference
+
+| Step | Context | Wraps |
+|------|---------|-------|
+| `CleanStep(df)` | ML | `pipeline.import_and_clean_data(df)` |
+| `SelectStep(target, features=None)` | ML | `pipeline.select_variables()` |
+| `ModelStep(objective, metadata=None)` | ML | `pipeline.choose_model()` |
+| `TrainStep(task, **kwargs)` | ML | `pipeline.run_pipeline()` |
+| `SectionStep(title)` | Report | `report.open_section()` (auto-closes previous) |
+| `TitleStep(title)` | Report | `report.add_title()` |
+| `TextStep(text)` | Report | `report.add_text()` |
+| `GraphStep(fig, title)` | Report | `report.add_graph_to_report()` |
+| `TableStep(df, title)` | Report | `report.add_dataframe()` |
+| `RawGraphStep(svg, title)` | Report | `report.add_rawgraphs_to_report()` |
+| `SaveStep(path)` | Report | `report.save_html()` (auto-closes section) |
+| `LogStep(message=None)` | Both | transparent — logs state, passes through |
