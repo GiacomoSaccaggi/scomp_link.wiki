@@ -40,6 +40,9 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 
 ## What's New (v2.1.0)
 
+- **Report Builder — Interactive Components**: `add_kpi_cards`, `add_plotly_grid`, `add_tabs`, `add_cascading_content`, `add_comparison_table`, `add_summary_stats`, `add_dark_mode_toggle`
+- **`add_dataframe()` thresholds**: conditional green/orange/red cell coloring
+- **Plotly utilities**: `fill_timeslots`, `normalize_to_index`, `index_chart`, `stacked_area_comparison`
 - **Pipeline DSL (`>>` operator)**: Airflow-style declarative pipeline composition
   ```python
   # ML pipeline

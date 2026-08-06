@@ -332,3 +332,116 @@ from scomp_link import LogStep
 | `RawGraphStep(svg, title)` | Report | `report.add_rawgraphs_to_report()` |
 | `SaveStep(path)` | Report | `report.save_html()` (auto-closes section) |
 | `LogStep(message=None)` | Both | transparent — logs state, passes through |
+
+
+## Report Builder — Advanced Methods
+
+New interactive components added to `ScompLinkHTMLReport`:
+
+### `add_kpi_cards(metrics, cols=3)`
+Row of colored KPI cards with optional trend indicators and status badges.
+```python
+report.add_kpi_cards({
+    "RMSE": {"value": 0.81, "trend": "-0.05", "status": "good"},
+    "R²":   {"value": 0.92, "trend": "+0.02", "status": "good", "subtitle": "test set"},
+    "MAE":  0.65,   # simple value, no coloring
+})
+```
+
+### `add_plotly_grid(figures, cols=2, titles=None, height=None)`
+Multiple Plotly figures in a responsive CSS grid (not subplots).
+```python
+report.add_plotly_grid([fig1, fig2, fig3, fig4], cols=2, titles=["A","B","C","D"])
+```
+
+### `add_tabs(tabs, title="")`
+Horizontal tabs switching between HTML, Plotly figures, or DataFrames.
+```python
+report.add_tabs({
+    "Overview": "<p>Summary</p>",
+    "Chart": plotly_fig,
+    "Data": df,
+}, title="Results")
+```
+
+### `add_cascading_content(title, dimensions, content_map, cascade=False)`
+N-dimensional interactive dropdown navigation. Content can be HTML or Plotly figures.
+```python
+report.add_cascading_content(
+    title="Results by Client × Year",
+    dimensions=[
+        {"label": "Client", "options": ["Alpha", "Beta"]},
+        {"label": "Year",   "options": ["2024", "2025"]},
+    ],
+    content_map={
+        ("Alpha", "2024"): fig_alpha_2024,
+        ("Beta",  "2025"): "<p>No data</p>",
+    },
+    cascade=True,  # child options filter by parent selection
+)
+```
+
+### `add_comparison_table(df, baseline_col, compare_cols, metric_col=None, higher_is_better=None)`
+Comparison table with color-coded Δ deltas between columns.
+```python
+report.add_comparison_table(
+    df=metrics_df,
+    baseline_col="Model v1",
+    compare_cols=["Model v2", "Model v3"],
+    higher_is_better={"R2": True, "RMSE": False},
+)
+```
+
+### `add_summary_stats(df, title="Data Summary")`
+Auto-generated data profiling: type, non-null count, missing %, unique values, distribution.
+```python
+report.add_summary_stats(df, title="Training Data Overview")
+```
+
+### `add_dark_mode_toggle()`
+Floating dark/light mode button (top-right corner).
+```python
+report.add_dark_mode_toggle()
+```
+
+### `add_dataframe()` — enhanced with `thresholds`
+Conditional cell coloring based on thresholds (fully backward-compatible).
+```python
+report.add_dataframe(df, "Metrics", thresholds={
+    "error": (0.10, 0.25, False),   # (green_max, red_min, higher_is_better)
+    "r2":    (0.80, 0.50, True),
+})
+```
+
+## Plotly Utilities — New Functions
+
+New functions in `scomp_link.utils.plotly_utils`:
+
+```python
+from scomp_link.utils.plotly_utils import (
+    fill_timeslots,
+    normalize_to_index,
+    index_chart,
+    stacked_area_comparison,
+)
+
+# Pad/truncate array to exactly n slots
+arr = fill_timeslots([1, 2, 3], n_slots=5, fill_value=0.0)  # [1, 2, 3, 0, 0]
+
+# Normalize so mean == baseline (100 = average)
+indexed = normalize_to_index([80, 100, 120], baseline=100)
+
+# Index chart with toggle buttons (one per series group)
+fig = index_chart({"Series A": [100,110,95], "Series B": [90,105,115]},
+                  x_labels=["Jan","Feb","Mar"], title="Index Chart")
+
+# Side-by-side 100% stacked area comparison
+fig = stacked_area_comparison(
+    data_left={"Cat A": [30,40,50], "Cat B": [70,60,50]},
+    data_right={"Cat A": [20,30,45], "Cat B": [80,70,55]},
+    categories=["Cat A", "Cat B"],
+    x_labels=["2023","2024","2025"],
+    title="Composition Comparison",
+)
+```
+
