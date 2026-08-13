@@ -100,6 +100,8 @@ report = ScompLinkHTMLReport("Q4 Report")
 | `HighchartsStep(html, title)` | HTML snippet + title | Adds Highcharts chart |
 | `CodeStep(...)` | Code + options | Adds syntax-highlighted code block |
 | `DiffStep(...)` | Old/new code + options | Adds side-by-side diff view |
+| `MermaidStep(...)` | Diagram + options | Adds Mermaid.js diagram |
+| `TerminalStep(...)` | Cast data + options | Adds terminal replay (asciinema) |
 | `SaveStep(path)` | Output file path | Saves report to HTML file |
 | `LogStep(label)` | Debug label | Prints intermediate state (no-op in output) |
 

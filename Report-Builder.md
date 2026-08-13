@@ -133,7 +133,9 @@ scomp-link init-config --local
 | 10 | `report_add_dark_mode_toggle` | Add floating dark/light mode toggle |
 | 11 | `report_add_code` | Add syntax-highlighted code block with copy button |
 | 12 | `report_add_diff` | Add side-by-side diff view (GitHub-style) |
-| 13 | `report_save` | Save to HTML file, close session |
+| 13 | `report_add_mermaid` | Add Mermaid.js diagram (flowchart, sequence, gantt, etc.) |
+| 14 | `report_add_terminal` | Add embedded terminal replay (asciinema) |
+| 15 | `report_save` | Save to HTML file, close session |
 
 ### Basic Example
 
@@ -705,3 +707,121 @@ DiffStep(old_code, new_code, language="python", title="", old_label="before", ne
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 🐳 Docker | [hub.docker.com/r/jack15121/scomp-link](https://hub.docker.com/r/jack15121/scomp-link) |
 | 📖 Full Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
+
+---
+
+## `report_add_mermaid` — Diagrams
+
+Add Mermaid.js diagrams to the report — flowcharts, sequence diagrams, gantt charts, class diagrams, and more.
+
+### Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `report_id` | *required* | Report ID from `report_create` |
+| `diagram` | *required* | Mermaid diagram definition string |
+| `title` | `""` | Title above the diagram |
+| `collapsed` | `false` | Wrap in collapsible element |
+
+### Supported Diagram Types
+
+- `graph TD` / `graph LR` — flowcharts (top-down, left-right)
+- `sequenceDiagram` — sequence diagrams
+- `classDiagram` — class diagrams
+- `gantt` — gantt charts
+- `stateDiagram-v2` — state machines
+- `erDiagram` — entity-relationship
+- `pie` — pie charts
+
+### Example
+
+```
+report_add_mermaid("a3f8b2c1",
+  "graph TD; A[Data]-->B[Train]; B-->C[Validate]; C-->D[Deploy];",
+  "ML Pipeline")
+```
+
+### Python API
+
+```python
+report.add_mermaid(
+    "graph TD; A[Data]-->B[Train]; B-->C[Validate]; C-->D[Deploy];",
+    title="ML Pipeline",
+    collapsed=False,
+)
+```
+
+### Pipeline DSL
+
+```python
+from scomp_link import MermaidStep
+
+MermaidStep("graph TD; A-->B; B-->C;", "Pipeline Flow")
+```
+
+---
+
+## `report_add_terminal` — Terminal Replay
+
+Embed interactive terminal recordings (asciinema) in the report. Users can play/pause/seek through the recording.
+
+### Parameters
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `report_id` | *required* | Report ID from `report_create` |
+| `cast_data` | *required* | Asciinema .cast file content (v2 format) |
+| `title` | `""` | Title above the terminal |
+| `cols` | `80` | Terminal width in columns |
+| `rows` | `24` | Terminal height in rows |
+| `theme` | `"dracula"` | Player theme |
+| `collapsed` | `false` | Wrap in collapsible element |
+
+### Available Themes
+
+`dracula`, `monokai`, `solarized-dark`, `solarized-light`, `tango`
+
+### Example
+
+```
+report_add_terminal("a3f8b2c1", cast_file_content, "Installation Demo", 100, 30, "monokai")
+```
+
+### Python API
+
+```python
+with open("demo.cast") as f:
+    cast = f.read()
+
+report.add_terminal(cast, title="Demo", cols=100, rows=30, theme="monokai")
+```
+
+### Pipeline DSL
+
+```python
+from scomp_link import TerminalStep
+
+TerminalStep(cast_data, "Demo Session", cols=100, rows=30)
+```
+
+### Recording a Terminal Session
+
+```bash
+# Install asciinema
+brew install asciinema  # macOS
+pip install asciinema   # or pip
+
+# Record
+asciinema rec demo.cast
+
+# Then embed in report
+python -c "
+from scomp_link.utils.report_html import ScompLinkHTMLReport
+report = ScompLinkHTMLReport('Demo')
+report.open_section('Terminal')
+with open('demo.cast') as f:
+    report.add_terminal(f.read(), 'Demo Session')
+report.close_section()
+report.save_html('demo_report.html')
+"
+```

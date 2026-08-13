@@ -1,6 +1,6 @@
 # scomp-link Wiki
 
-Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 41 chart types, 29 MCP tools, and native AI agent integration.
+Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 41 chart types, 31 MCP tools, and native AI agent integration.
 
 ## Navigation
 
@@ -65,11 +65,20 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
-## What's New (v2.1.2 — Unreleased)
+## What's New (v2.2.0)
+
+- **MCP SDK v2**: Migrated from FastMCP to MCPServer (`mcp>=2.0.0`)
+- **Mermaid.js Diagrams** (`report_add_mermaid` / `MermaidStep`): flowcharts, sequence, gantt, class, state, ER, pie — client-side rendering
+- **Terminal Replay** (`report_add_terminal` / `TerminalStep`): embedded asciinema-player with themes, play/pause/seek
+- **31 MCP tools** (was 29)
+- **Pipeline DSL**: New `MermaidStep` and `TerminalStep`
+- CDNs: Mermaid.js 11.4.0, asciinema-player 3.8.0
+
+## What's New (v2.1.2)
 
 - **Code Blocks** (`report_add_code` / `CodeStep`): Syntax-highlighted code with Prism.js, copy-to-clipboard, line numbers, collapsible, terminal-style output
 - **Diff View** (`report_add_diff` / `DiffStep`): Side-by-side GitHub-style diff with diff2html, red deletions / green additions, syntax highlighting
-- **29 MCP tools** (was 27)
+- **31 MCP tools** (was 27)
 - **Pipeline DSL**: New `CodeStep` and `DiffStep` for `>>` operator
 - **Prism.js 1.29.0** + **diff2html 3.4.48** (pinned CDN versions)
 
