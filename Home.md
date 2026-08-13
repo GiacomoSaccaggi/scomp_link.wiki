@@ -1,18 +1,45 @@
 # scomp-link Wiki
 
-Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 39 chart types, and native AI agent integration.
+Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 41 chart types, 29 MCP tools, and native AI agent integration.
 
 ## Navigation
 
+### Getting Started
 - [[Installation]]
 - [[Getting Started]]
+- [[Quick Start]]
+
+### Core Features
 - [[CLI Reference]]
 - [[Python API]]
+- [[Pipeline DSL]] — `>>` operator for declarative pipelines
+- [[Report Builder]] — MCP-powered HTML report generation
+
+### ML Components
+- [[Model Selection]]
+- [[Feature Engineering]]
+- [[Data Quality]]
+- [[Explainability]]
+- [[Drift Detection]]
+- [[Fairness Metrics]]
+- [[Time Series Forecasting]]
+- [[Pipeline Persistence]]
+
+### Visualization & Reports
 - [[Visualization Guide]]
-- [[Agent Integration]]
+- [[Report Builder]]
+
+### Integration
+- [[Agent Integration]] — MCP server, Skills, Claude/Kiro/Cursor
+- [[MCP Troubleshooting]]
 - [[Configuration & Logging]]
+- [[Comparison]] — vs scikit-learn, AutoML, etc.
+
+### Reference
+- [[Architecture]]
 - [[Examples]]
-- [[FAQ & Troubleshooting]]
+- [[Changelog]]
+- [[FAQ and Troubleshooting]]
 
 ## Quick Install
 
@@ -38,7 +65,15 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
-## What's New (v2.1.0)
+## What's New (v2.1.2 — Unreleased)
+
+- **Code Blocks** (`report_add_code` / `CodeStep`): Syntax-highlighted code with Prism.js, copy-to-clipboard, line numbers, collapsible, terminal-style output
+- **Diff View** (`report_add_diff` / `DiffStep`): Side-by-side GitHub-style diff with diff2html, red deletions / green additions, syntax highlighting
+- **29 MCP tools** (was 27)
+- **Pipeline DSL**: New `CodeStep` and `DiffStep` for `>>` operator
+- **Prism.js 1.29.0** + **diff2html 3.4.48** (pinned CDN versions)
+
+## What's New (v2.1.1)
 
 - **Report Builder — Interactive Components**: `add_kpi_cards`, `add_plotly_grid`, `add_tabs`, `add_cascading_content`, `add_comparison_table`, `add_summary_stats`, `add_dark_mode_toggle`
 - **`add_dataframe()` thresholds**: conditional green/orange/red cell coloring

@@ -59,7 +59,7 @@ scomp-link --help
 | [`list-models`](#list-models) | Show available model types |
 | [`check-deps`](#check-deps) | Check installed dependencies |
 | [`mcp`](#mcp) | Start MCP server for AI agents |
-| [`init-config`](#init-config) | Create config file for report branding defaults |
+| [`init-config`](#init-config) | Create/reset configuration file for branding defaults |
 
 ---
 
@@ -328,11 +328,11 @@ Start the MCP (Model Context Protocol) server for AI agent integration.
 scomp-link mcp
 ```
 
-Compatible with Claude Desktop, Kiro, Cursor, VS Code Copilot. Exposes 22 tools, 3 resources, and 5 prompts. See [Agent Integration](Agent-Integration) for setup.
+Compatible with Claude Desktop, Kiro, Cursor, VS Code Copilot. Exposes 27 tools, 3 resources, and 4 prompts. See [Agent Integration](agent-integration.md) for setup.
 
 ### `init-config`
 
-Create a scomp-link configuration file for report branding defaults.
+Create or reset the scomp-link configuration file for persistent branding defaults (colors, logos, footer, company name). Configuration is automatically applied to all reports generated via MCP tools or the Python API.
 
 ```bash
 # Create global config (~/.scomp-link/config.yaml)
@@ -340,26 +340,24 @@ scomp-link init-config
 
 # Create project-level config (.scomp-link.yaml in current directory)
 scomp-link init-config --local
-
-# Overwrite existing config
-scomp-link init-config --force
 ```
 
-**Config precedence:** `.scomp-link.yaml` (local) > `~/.scomp-link/config.yaml` (global) > built-in defaults
+**Arguments:**
 
-The config file controls default report branding (colors, font, logo, footer) used by MCP report builder tools and the Python API.
+| Argument | Type | Default | Description |
+|----------|------|---------|-------------|
+| `--local` | flag | - | Create `.scomp-link.yaml` in current directory instead of global config |
 
-**Example config (Pirelli branding):**
+**Configuration precedence:** `.scomp-link.yaml` (local) > `~/.scomp-link/config.yaml` (global) > built-in defaults
+
+**Example config:**
 
 ```yaml
-report:
-  font_family: "Arial"
-  url_img_logo: "https://www.pirelli.com/corporate/media/logo.png"
-  url_background_header: "https://cdn.pirelli.com/assets/report-header.jpg"
-  description: "Pirelli Data Analytics Report"
-  author: "Pirelli Digital Team"
-  main_color: "#CC0000"
-  light_color: "#FF3333"
-  dark_color: "#990000"
-  footer_html: "<footer><strong>Pirelli S.p.A.</strong><br>Internal use only. Confidential.<br>Copyright &copy; 2026 Pirelli. All rights reserved.</footer>"
+# ~/.scomp-link/config.yaml
+branding:
+  company_name: "Pirelli"
+  logo_url: "https://example.com/pirelli-logo.png"
+  primary_color: "#FFD700"
+  secondary_color: "#1A1A1A"
+  footer_html: "<p>© 2026 Pirelli S.p.A. — Confidential</p>"
 ```
