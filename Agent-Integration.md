@@ -44,7 +44,7 @@ cp -r /path/to/scomp_link/skills/scomp-link .github/copilot/skills/
 
 ## 2. MCP Server — Model Context Protocol (Structured Tools)
 
-The MCP server exposes 31 tools, 3 resources, and 4 prompts over the standard MCP protocol. Any MCP-compatible client can discover and call them with typed inputs.
+The MCP server exposes 33 tools, 3 resources, and 4 prompts over the standard MCP protocol. Any MCP-compatible client can discover and call them with typed inputs.
 
 ### Install
 
@@ -154,6 +154,10 @@ python -m scomp_link.mcp_server
 | `report_add_comparison_table` | Add model comparison table with color-coded deltas |
 | `report_add_summary_stats` | Add auto-generated data profiling table |
 | `report_add_dark_mode_toggle` | Add floating dark/light mode toggle button |
+| `report_add_code` | Add syntax-highlighted code block with copy button |
+| `report_add_diff` | Add side-by-side diff view (GitHub-style) |
+| `report_add_mermaid` | Add Mermaid.js diagram (flowchart, sequence, gantt, etc.) |
+| `report_add_terminal` | Add embedded terminal replay (asciinema player) |
 | `report_save` | Save the report to HTML file and free memory |
 
 ## Available MCP Resources
@@ -192,7 +196,7 @@ python -m scomp_link.mcp_server
 
 ## 3. Report Builder (MCP Tools)
 
-The report builder is a set of 11 stateful MCP tools that let AI agents construct branded HTML reports step-by-step. Each report session maintains state server-side until saved.
+The report builder is a set of 15 stateful MCP tools that let AI agents construct branded HTML reports step-by-step. Each report session maintains state server-side until saved.
 
 ### Workflow
 
@@ -207,7 +211,11 @@ The report builder is a set of 11 stateful MCP tools that let AI agents construc
 8. report_add_comparison_table(report_id, data, baseline_col, compare_cols, ...) → delta comparison
 9. report_add_summary_stats(report_id, data_json, title) → auto data profiling table
 10. report_add_dark_mode_toggle(report_id) → floating dark/light toggle
-11. report_save(report_id, output) → saves HTML file, frees memory
+11. report_add_code(report_id, code, language, title, output, line_numbers, collapsed) → syntax-highlighted code block
+12. report_add_diff(report_id, old_code, new_code, language, title, ...) → side-by-side diff view
+13. report_add_mermaid(report_id, diagram, title, collapsed) → Mermaid.js diagram
+14. report_add_terminal(report_id, cast_data, title, cols, rows, theme, collapsed) → terminal replay
+15. report_save(report_id, output) → saves HTML file, frees memory
 ```
 
 ### Chart Engines

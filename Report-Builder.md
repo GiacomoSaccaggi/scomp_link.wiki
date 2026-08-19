@@ -117,7 +117,7 @@ scomp-link init-config --local
 
 ## Report Builder Workflow
 
-### The 6 Tools
+### The 15 Tools
 
 | Step | Tool | What it does |
 |------|------|-------------|
@@ -447,7 +447,7 @@ Add a floating button (top-right corner) that toggles dark/light mode.
 
 Copy-paste this into your AI agent to enable scomp-link:
 
-> You have access to scomp-link, an ML toolkit with 27 MCP tools. Use them for:
+> You have access to scomp-link, an ML toolkit with 33 MCP tools. Use them for:
 > - **Data profiling**: `describe_data(path)` — always start here
 > - **Training**: `train_model(data, target, task)` with optional `tune=true` for Optuna
 > - **Validation**: `validate_model(artifact, data, target)` for test evaluation

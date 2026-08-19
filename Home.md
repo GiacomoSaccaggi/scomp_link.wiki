@@ -1,6 +1,6 @@
 # scomp-link Wiki
 
-Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 41 chart types, 31 MCP tools, and native AI agent integration.
+Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI commands, 41 chart types, 33 MCP tools, and native AI agent integration.
 
 ## Navigation
 
@@ -65,12 +65,18 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 | 🔧 Smithery | [smithery.ai/servers/giacomosaccaggi/scomp-link](https://smithery.ai/servers/giacomosaccaggi/scomp-link) |
 | 📖 Docs | [giacomosaccaggi.github.io/scomp_link](https://giacomosaccaggi.github.io/scomp_link/) |
 
+## What's New (v2.2.1)
+
+- **CLI `--version` fix**: now correctly reports runtime version (was hardcoded to 2.1.0)
+- **33 MCP tools** (was 31)
+- **Documentation**: Full audit — all references updated to 33 tools
+
 ## What's New (v2.2.0)
 
 - **MCP SDK v2**: Migrated from FastMCP to MCPServer (`mcp>=2.0.0`)
 - **Mermaid.js Diagrams** (`report_add_mermaid` / `MermaidStep`): flowcharts, sequence, gantt, class, state, ER, pie — client-side rendering
 - **Terminal Replay** (`report_add_terminal` / `TerminalStep`): embedded asciinema-player with themes, play/pause/seek
-- **31 MCP tools** (was 29)
+- **33 MCP tools** (was 29)
 - **Pipeline DSL**: New `MermaidStep` and `TerminalStep`
 - CDNs: Mermaid.js 11.4.0, asciinema-player 3.8.0
 

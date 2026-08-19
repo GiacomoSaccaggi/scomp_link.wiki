@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.2.1 (2026-08-19)
+
+### Added
+- **`report_add_mermaid` MCP tool**: embed Mermaid.js diagrams (flowchart, sequence, gantt, state, ER, pie) with optional collapsible wrapper
+- **`report_add_terminal` MCP tool**: embed asciinema terminal recordings as interactive players (play/pause/seek)
+- **`add_mermaid()` method** on `ScompLinkHTMLReport`: Python API for Mermaid diagrams
+- **`add_terminal()` method** on `ScompLinkHTMLReport`: Python API for terminal replays
+- **Pipeline DSL steps**: `MermaidStep` and `TerminalStep`
+- **CDN deps**: asciinema-player 3.8.0, Mermaid.js 11.4.0
+
+### Fixed
+- CLI `--version` now correctly reports runtime version (was hardcoded to 2.1.0)
+
+### Changed
+- MCP tool count: 31 → 33
+- Report builder: 13 → 15 tools
+
 ## Unreleased
 
 ### Added
