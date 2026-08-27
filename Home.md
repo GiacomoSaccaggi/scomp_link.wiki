@@ -71,7 +71,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **33 MCP tools** (was 31)
 - **Documentation**: Full audit — all references updated to 33 tools
 
-## What's New (v2.2.0)
+## What's New (v2.2.1)
 
 - **MCP SDK v2**: Migrated from FastMCP to MCPServer (`mcp>=2.0.0`)
 - **Mermaid.js Diagrams** (`report_add_mermaid` / `MermaidStep`): flowcharts, sequence, gantt, class, state, ER, pie — client-side rendering
@@ -80,7 +80,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **Pipeline DSL**: New `MermaidStep` and `TerminalStep`
 - CDNs: Mermaid.js 11.4.0, asciinema-player 3.8.0
 
-## What's New (v2.1.2)
+## What's New (v2.2.1)
 
 - **Code Blocks** (`report_add_code` / `CodeStep`): Syntax-highlighted code with Prism.js, copy-to-clipboard, line numbers, collapsible, terminal-style output
 - **Diff View** (`report_add_diff` / `DiffStep`): Side-by-side GitHub-style diff with diff2html, red deletions / green additions, syntax highlighting
@@ -88,7 +88,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **Pipeline DSL**: New `CodeStep` and `DiffStep` for `>>` operator
 - **Prism.js 1.29.0** + **diff2html 3.4.48** (pinned CDN versions)
 
-## What's New (v2.1.1)
+## What's New (v2.2.1)
 
 - **Report Builder — Interactive Components**: `add_kpi_cards`, `add_plotly_grid`, `add_tabs`, `add_cascading_content`, `add_comparison_table`, `add_summary_stats`, `add_dark_mode_toggle`
 - **`add_dataframe()` thresholds**: conditional green/orange/red cell coloring
@@ -109,7 +109,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **Pyright 0 errors**: strict typing enforced across the entire codebase (344 errors resolved)
 - **21 new tests** in `tests/test_pipeline_dsl.py`
 
-## What's New (v1.3.0)
+## What's New (v2.2.1)
 
 
 - **Contrastive Embedding System**: `EmbeddingSelector` auto-selects the best pretrained backbone; `fit_head()` adds weak learner classifiers on frozen embeddings
@@ -121,7 +121,7 @@ Connect any MCP-compatible agent (Claude, Kiro, Cursor, VS Code) to the hosted s
 - **Coverage**: 81% (tests + examples), 349+ tests, 36 examples all passing
 - **Smithery**: Published as MCPB bundle + remote URL
 
-## What's New (v1.2.15)
+## What's New (v2.2.1)
 
 
 - **🤗 Hugging Face Space** — Remote MCP server (zero install)
