@@ -14,6 +14,7 @@ Welcome to the **scomp-link** wiki — the end-to-end ML toolkit with 26 CLI com
 - [[Python API]]
 - [[Pipeline DSL]] — `>>` operator for declarative pipelines
 - [[Report Builder]] — MCP-powered HTML report generation
+- [[LLM Toolkit]] — fine-tuning, RAG, quantization, model merging
 
 ### ML Components
 - [[Model Selection]]

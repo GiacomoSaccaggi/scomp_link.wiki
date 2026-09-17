@@ -135,7 +135,8 @@ scomp-link init-config --local
 | 12 | `report_add_diff` | Add side-by-side diff view (GitHub-style) |
 | 13 | `report_add_mermaid` | Add Mermaid.js diagram (flowchart, sequence, gantt, etc.) |
 | 14 | `report_add_terminal` | Add embedded terminal replay (asciinema) |
-| 15 | `report_save` | Save to HTML file, close session |
+| 15 | `report_add_math` | Render LaTeX formulas (KaTeX) |
+| 16 | `report_save` | Save to HTML file, close session |
 
 ### Basic Example
 
@@ -442,6 +443,29 @@ Add a floating button (top-right corner) that toggles dark/light mode.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `report_id` | str | Report ID from `report_create` |
+
+---
+
+## `report_add_math` — LaTeX Formulas
+
+Render LaTeX formulas using KaTeX. Supports display mode (block) and inline math.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `report_id` | str | Report ID from `report_create` |
+| `formula` | str | LaTeX formula string |
+| `title` | str | Optional title above the formula |
+
+**Example:**
+
+```python
+report.add_math(r'\text{BLEU} = \text{BP} \cdot \exp\left(\sum_n w_n \log p_n\right)', title='BLEU Score')
+report.add_math(r'\tau = \theta_{\text{finetuned}} - \theta_{\text{base}}', title='Task Vector')
+```
+
+Supports display mode (`$$...$$`) and inline (`$...$`). Bare `<` and `>` in formulas are auto-sanitized to `\lt` and `\gt`.
 
 ## Quick Setup Prompt for AI Agents
 

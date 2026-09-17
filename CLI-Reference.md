@@ -386,3 +386,21 @@ branding:
   secondary_color: "#1A1A1A"
   footer_html: "<p>© 2026 Pirelli S.p.A. — Confidential</p>"
 ```
+
+---
+
+## LLM Commands
+
+All LLM commands live under `scomp-link llm`. Requires `pip install scomp-link[llm]`.
+
+```bash
+scomp-link llm finetune --model <hf_id> --method lora --data train.json --epochs 3
+scomp-link llm convert --model ./merged --quantization Q4_K_M
+scomp-link llm scratch --config model.yaml --data corpus.txt --epochs 10
+scomp-link llm estimate --model ./merged --quantization Q4_K_M
+scomp-link llm evaluate --generated output.txt --references ref.txt
+scomp-link llm dedup --data corpus.txt --method ngram --threshold 0.8
+scomp-link llm merge --base base_model --models m1,m2 --method ties
+scomp-link llm serve --model ./merged --port 8080
+scomp-link llm format --input data.json --output out.jsonl --source alpaca --target chatml
+```
